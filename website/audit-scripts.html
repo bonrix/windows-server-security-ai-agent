@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Static Audit Scripts (No AI Required) — Windows Server Security AI Agent</title>
+  <meta name="description" content="Download 100% read-only PowerShell 5.1 security audit scripts for Windows Server 2016, 2019, and 2022. Collect full audit logs with no AI inference API key required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">Ready to Use</span>
+      <span>Standalone <strong>100% read-only</strong> PowerShell 5.1 scripts &mdash; collect audit logs locally with <strong>no AI API key required</strong>, free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent/tree/main/audit-scripts" target="_blank" rel="noopener">Browse on GitHub &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architectures.html">Architectures</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="audit-scripts.html" class="active">Audit Scripts</a>
+        <a href="resources.html">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-teal">100% Read-Only</span>
+          <span class="badge badge-blue">No AI API Key Required</span>
+          <span class="badge badge-slate">Windows PowerShell 5.1</span>
+        </div>
+        <h1>Static Audit Scripts (Without AI)</h1>
+        <p>
+          Two ready-to-run, standalone PowerShell scripts for <strong>Windows Server 2016, 2019, and 2022</strong>. Ideal when you do not have an AI inference API key yet and simply want to collect comprehensive security audit logs locally &mdash; with <strong>zero WinRM/remoting</strong> and <strong>zero system changes</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Download Cards -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Direct Downloads</span>
+          <h2>Download Read-Only PowerShell Audit Scripts</h2>
+          <p>Both scripts never stop services, delete files, or modify IIS/registry settings, and save all findings into one single UTF-8 <code class="inline">.txt</code> report per run.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-blue">Run First</span>
+                <span class="badge badge-teal">~1&ndash;3 min</span>
+                <span class="badge badge-slate">Read-Only .ps1</span>
+              </div>
+              <h3>IIS-Audit-Level1-Triage.ps1</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.93rem;">
+                Fast initial triage audit covering OS/patch posture, IIS site &amp; log discovery, NemesIIS (<code class="inline">CVE-2026-142748</code> / <code class="inline">CVE-2026-105519</code>) log sweeps, recently modified webroot files, running <code class="inline">w3wp.exe</code> children, listening ports, persistence mechanisms, Defender status, and Firewall profiles.
+              </p>
+              <p style="margin-top: 10px; font-size: 0.85rem; color: var(--ink-muted);">
+                <strong>Output:</strong> <code class="inline">C:\SecurityAudit\Level1-Audit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code>
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="audit-scripts/IIS-Audit-Level1-Triage.ps1" download="IIS-Audit-Level1-Triage.ps1" class="btn btn-primary btn-sm">Download Level 1 (.ps1)</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/audit-scripts/IIS-Audit-Level1-Triage.ps1" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Source on GitHub</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-amber">Next Iteration</span>
+                <span class="badge badge-teal">~5&ndash;15 min</span>
+                <span class="badge badge-slate">Read-Only .ps1</span>
+              </div>
+              <h3>IIS-Audit-Level2-DeepSearch.ps1</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.93rem;">
+                Deep forensic sweep verifying Authenticode signatures of IIS native modules, <code class="inline">web.config</code> modules/handlers (secret <code class="inline">&lt;machineKey&gt;</code> values redacted), web shell source-code patterns, SHA-256 hashes, Alternate Data Streams, full IIS/HTTPERR aggregation, Event Log forensics, and stealth persistence.
+              </p>
+              <p style="margin-top: 10px; font-size: 0.85rem; color: var(--ink-muted);">
+                <strong>Output:</strong> <code class="inline">C:\SecurityAudit\Level2-DeepAudit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code>
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="audit-scripts/IIS-Audit-Level2-DeepSearch.ps1" download="IIS-Audit-Level2-DeepSearch.ps1" class="btn btn-primary btn-sm">Download Level 2 (.ps1)</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/audit-scripts/IIS-Audit-Level2-DeepSearch.ps1" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View Source on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Each Script Audits -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Audit Coverage</span>
+          <h2>What Each Script Audits</h2>
+          <p>Run Level 1 first for rapid visibility, then run Level 2 whenever suspicious log hits, unfamiliar files, or unusual processes need deeper forensic correlation.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 24%;">Script</th>
+                <th style="width: 12%;">Typical Runtime</th>
+                <th style="width: 20%;">Output File</th>
+                <th>Checks Included</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code class="inline">IIS-Audit-Level1-Triage.ps1</code><br /><span class="badge badge-blue" style="margin-top: 6px;">Run First</span></td>
+                <td>~1&ndash;3 min</td>
+                <td><code class="inline">C:\SecurityAudit\Level1-Audit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code></td>
+                <td>
+                  <ul class="clean-list" style="margin: 0;">
+                    <li>OS version, uptime, .NET Framework release, latest 25 KBs, and <code class="inline">System.Web.dll</code> file version/timestamp</li>
+                    <li>Auto-discovers all IIS sites, AppPools, physical webroots, and log directories</li>
+                    <li>Fast IIS log sweep for NemesIIS (<code class="inline">CVE-2026-142748</code> / <code class="inline">CVE-2026-105519</code>) patterns (<code class="inline">aspnet_webadmin</code>, <code class="inline">WinSxS</code>, <code class="inline">(X(A))</code>, <code class="inline">#If P=</code>)</li>
+                    <li>Recently modified/created <code class="inline">.aspx</code>/<code class="inline">.ashx</code>/<code class="inline">.dll</code>/<code class="inline">.exe</code>/<code class="inline">.config</code> files, Temp/Public <code class="inline">.b64</code> staging files, and Temporary ASP.NET Files</li>
+                    <li>Running <code class="inline">w3wp.exe</code> processes + any spawned child processes &amp; active LOLBins (<code class="inline">cmd</code>, <code class="inline">powershell</code>, <code class="inline">vbc</code>, <code class="inline">certutil</code>, etc.)</li>
+                    <li>Listening TCP ports &amp; active external outbound connections</li>
+                    <li>Non-Microsoft scheduled tasks, non-System32 services, Registry Run keys, local Admin/RDP group members, Defender status/exclusions/detections, and Firewall profiles</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td><code class="inline">IIS-Audit-Level2-DeepSearch.ps1</code><br /><span class="badge badge-amber" style="margin-top: 6px;">Next Iteration</span></td>
+                <td>~5&ndash;15 min</td>
+                <td><code class="inline">C:\SecurityAudit\Level2-DeepAudit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code></td>
+                <td>
+                  <ul class="clean-list" style="margin: 0;">
+                    <li>Authenticode signature verification of every IIS Global Native Module (catches backdoor IIS DLLs)</li>
+                    <li>Site <code class="inline">web.config</code> custom modules, HTTP handlers, cookieless config, and <code class="inline">&lt;machineKey&gt;</code> presence (secret key values are intentionally redacted)</li>
+                    <li>Source-code pattern hunt for web shells (<code class="inline">Process.Start</code>, <code class="inline">Assembly.Load</code>, <code class="inline">FromBase64String</code>, <code class="inline">VirtualAlloc</code>, <code class="inline">#If P=</code>, <code class="inline">eval(Request...)</code>) across all webroots</li>
+                    <li>SHA-256 hashes &amp; digital signatures of recently modified webroot binaries and unsigned binaries in Temp, Public, ProgramData, PerfLogs</li>
+                    <li>Alternate Data Streams (ADS) check across webroots and Temp folders</li>
+                    <li>Full IIS + HTTPERR log threat hunt with Top External IPs and Top Targeted URIs aggregation</li>
+                    <li>Deep Event Log forensics: Security (<code class="inline">4688</code> w3wp children, <code class="inline">4720&ndash;4756</code> account/admin changes, <code class="inline">4698/4702</code> tasks, <code class="inline">1102</code> audit clear, <code class="inline">4625</code> brute-force summary, <code class="inline">4624</code> RDP), System (<code class="inline">7045</code> new services), PowerShell (<code class="inline">4104</code> script blocks), Defender (<code class="inline">1116/1117/5001/5007</code>), TaskScheduler (<code class="inline">106/140</code>), and Sysmon (<code class="inline">1/3/11</code> if present)</li>
+                    <li>Stealth persistence: WMI Permanent Event Subscriptions, IFEO Debugger hijacks, Winlogon/AppInit/LSA packages, PowerShell profiles, hosts file, BITS jobs, SMB shares, active RDP sessions, and custom Allow firewall rules</li>
+                  </ul>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Run -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Step-by-Step Guide</span>
+          <h2>How to Run (No Remoting Needed)</h2>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 22px;">
+          <div class="card">
+            <h3>Step 1: Copy and Run Level 1 Triage</h3>
+            <p style="margin-bottom: 14px;">
+              Copy <code class="inline">IIS-Audit-Level1-Triage.ps1</code> to the target Windows Server (for example, <code class="inline">C:\SecurityAudit\</code>). Open <strong>Windows PowerShell (Run as Administrator)</strong> on the server and run:
+            </p>
+            <div class="code-card">
+              <div class="code-header">
+                <span>PowerShell (Admin) — Level 1 Triage</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-level1">Copy</button>
+              </div>
+              <pre id="cmd-level1">powershell -ExecutionPolicy Bypass -File C:\SecurityAudit\IIS-Audit-Level1-Triage.ps1</pre>
+            </div>
+            <p style="margin-top: 12px; font-size: 0.9rem; color: var(--ink-muted);">
+              <strong>Optional custom date or folder:</strong> add <code class="inline">-OutputDir "D:\Audit" -SinceDate "2026-11-15" -LookbackDays 45</code>
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Step 2: Review the Level 1 Report (Optionally With Desktop AI)</h3>
+            <p style="margin-bottom: 14px;">
+              Copy the generated single <code class="inline">.txt</code> file (<code class="inline">Level1-Audit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code>) to your clean local desktop and open it in ChatGPT Codex (or Claude / Gemini) with a prompt like:
+            </p>
+            <div class="code-card">
+              <div class="code-header">
+                <span>Suggested AI Analysis Prompt</span>
+                <button type="button" class="copy-btn" data-copy-target="prompt-level1">Copy</button>
+              </div>
+              <pre id="prompt-level1">Analyze Level1-Audit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt for signs of CVE-2026-142748 (NemesIIS), CVE-2026-105519, web shells, suspicious processes, persistence, or missing December 2026 patches. List confirmed issues, suspicious items needing deeper verification, and exact remediation commands.</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Step 3: Run Level 2 Deep Search (Second Iteration)</h3>
+            <p style="margin-bottom: 14px;">
+              Especially if Level 1 flags suspicious log hits, unfamiliar files, or unusual processes, run <code class="inline">IIS-Audit-Level2-DeepSearch.ps1</code> the same way:
+            </p>
+            <div class="code-card">
+              <div class="code-header">
+                <span>PowerShell (Admin) — Level 2 Deep Search</span>
+                <button type="button" class="copy-btn" data-copy-target="cmd-level2">Copy</button>
+              </div>
+              <pre id="cmd-level2">powershell -ExecutionPolicy Bypass -File C:\SecurityAudit\IIS-Audit-Level2-DeepSearch.ps1</pre>
+            </div>
+            <p style="margin-top: 12px; font-size: 0.92rem; color: var(--ink-secondary);">
+              Then feed <code class="inline">Level2-DeepAudit_&lt;HOST&gt;_&lt;TIMESTAMP&gt;.txt</code> to your desktop AI tool to cross-check file SHA-256 hashes, attacker IPs, Event Log timelines, and stealth persistence before executing any cleanup commands.
+            </p>
+          </div>
+
+          <div class="callout-amber">
+            <h3>Privacy &amp; Safety Note</h3>
+            <p>
+              Before uploading either <code class="inline">.txt</code> report to any cloud AI model, do a quick visual scan of the output file if your server hosts sensitive internal URLs or customer hostnames you want masked.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="audit-scripts.html">Static Audit Scripts</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -36,6 +36,7 @@ The system is designed to run directly on the target server with flexible implem
 ```text
 windows-server-security-ai-agent/
 ├── src/                  # Source code and implementation (placeholder for agent code)
+├── audit-scripts/        # Standalone read-only PowerShell audit scripts (no AI key needed)
 ├── docs/                 # Requirements and architecture evaluation documents (PDF)
 ├── presentations/        # Executive overview and visual slideshow decks (PDF)
 ├── infographics/         # Product poster, workflow, and architecture diagrams (PNG)
@@ -45,6 +46,38 @@ windows-server-security-ai-agent/
 ├── LICENSE               # The Unlicense (Public Domain)
 └── README.md             # Project overview and navigation
 ```
+
+## Static Audit Scripts — Without AI (`audit-scripts/`)
+
+Don't have an AI inference API key yet? Use these **standalone, 100% read-only Windows PowerShell 5.1 audit scripts** to collect complete security audit logs locally on **Windows Server 2016, 2019, and 2022** — no WinRM/remoting required. They never stop services, delete files, or modify IIS/registry settings, and each run saves all findings into **one single UTF-8 `.txt` report**.
+
+- **Level 1 Triage Script:** [IIS-Audit-Level1-Triage.ps1](audit-scripts/IIS-Audit-Level1-Triage.ps1) · [Direct Download](https://raw.githubusercontent.com/bonrix/windows-server-security-ai-agent/main/audit-scripts/IIS-Audit-Level1-Triage.ps1)
+- **Level 2 Deep Search Script:** [IIS-Audit-Level2-DeepSearch.ps1](audit-scripts/IIS-Audit-Level2-DeepSearch.ps1) · [Direct Download](https://raw.githubusercontent.com/bonrix/windows-server-security-ai-agent/main/audit-scripts/IIS-Audit-Level2-DeepSearch.ps1)
+
+### What Each Script Audits
+
+| Script | Typical Runtime | Output File | Checks Included |
+| --- | --- | --- | --- |
+| **`IIS-Audit-Level1-Triage.ps1`** *(Run First)* | ~1–3 min | `C:\SecurityAudit\Level1-Audit_<HOST>_<TIMESTAMP>.txt` | • OS version, uptime, .NET Framework release, latest 25 KBs, and `System.Web.dll` file version/timestamp<br>• Auto-discovers all IIS sites, AppPools, physical webroots, and log directories<br>• Fast IIS log sweep for NemesIIS (`CVE-2026-142748` / `CVE-2026-105519`) patterns (`aspnet_webadmin`, `WinSxS`, `(X(A))`, `#If P=`)<br>• Recently modified/created `.aspx`/`.ashx`/`.dll`/`.exe`/`.config` files, Temp/Public `.b64` staging files, and Temporary ASP.NET Files<br>• Running `w3wp.exe` processes + any spawned child processes & active LOLBins (`cmd`, `powershell`, `vbc`, `certutil`, etc.)<br>• Listening TCP ports & active external outbound connections<br>• Non-Microsoft scheduled tasks, non-System32 services, Registry Run keys, local Admin/RDP group members, Defender status/exclusions/detections, and Firewall profiles |
+| **`IIS-Audit-Level2-DeepSearch.ps1`** *(Next Iteration)* | ~5–15 min | `C:\SecurityAudit\Level2-DeepAudit_<HOST>_<TIMESTAMP>.txt` | • Authenticode signature verification of every IIS Global Native Module (catches backdoor IIS DLLs)<br>• Site `web.config` custom modules, HTTP handlers, cookieless config, and `<machineKey>` presence (secret key values are intentionally redacted)<br>• Source-code pattern hunt for web shells (`Process.Start`, `Assembly.Load`, `FromBase64String`, `VirtualAlloc`, `#If P=`, `eval(Request...)`) across all webroots<br>• SHA-256 hashes & digital signatures of recently modified webroot binaries and unsigned binaries in Temp, Public, ProgramData, PerfLogs<br>• Alternate Data Streams (ADS) check across webroots and Temp folders<br>• Full IIS + HTTPERR log threat hunt with Top External IPs and Top Targeted URIs aggregation<br>• Deep Event Log forensics: Security (`4688` w3wp children, `4720–4756` account/admin changes, `4698/4702` tasks, `1102` audit clear, `4625` brute-force summary, `4624` RDP), System (`7045` new services), PowerShell (`4104` script blocks), Defender (`1116/1117/5001/5007`), TaskScheduler (`106/140`), and Sysmon (`1/3/11` if present)<br>• Stealth persistence: WMI Permanent Event Subscriptions, IFEO Debugger hijacks, Winlogon/AppInit/LSA packages, PowerShell profiles, hosts file, BITS jobs, SMB shares, active RDP sessions, and custom Allow firewall rules |
+
+### How to Run (No Remoting Needed)
+
+1. Copy `IIS-Audit-Level1-Triage.ps1` to the target Windows Server (for example, `C:\SecurityAudit\`).
+2. Open **Windows PowerShell (Run as Administrator)** on the server and run:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File C:\SecurityAudit\IIS-Audit-Level1-Triage.ps1
+   ```
+   *(Optional custom date or folder: add `-OutputDir "D:\Audit" -SinceDate "2026-11-15" -LookbackDays 45`)*
+3. Copy the generated single `.txt` file (`Level1-Audit_<HOST>_<TIMESTAMP>.txt`) to your clean local desktop and open it in ChatGPT Codex (or Claude / Gemini) with a prompt like:
+   > *"Analyze Level1-Audit_\<HOST\>_\<TIMESTAMP\>.txt for signs of CVE-2026-142748 (NemesIIS), CVE-2026-105519, web shells, suspicious processes, persistence, or missing December 2026 patches. List confirmed issues, suspicious items needing deeper verification, and exact remediation commands."*
+4. For the second iteration — especially if Level 1 flags suspicious log hits, unfamiliar files, or unusual processes — run `IIS-Audit-Level2-DeepSearch.ps1` the same way:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File C:\SecurityAudit\IIS-Audit-Level2-DeepSearch.ps1
+   ```
+   Then feed `Level2-DeepAudit_<HOST>_<TIMESTAMP>.txt` to your desktop AI tool to cross-check file SHA-256 hashes, attacker IPs, Event Log timelines, and stealth persistence before executing any cleanup commands.
+
+> **Privacy tip:** Before uploading either `.txt` report to any cloud AI model, do a quick visual scan of the output file if your server hosts sensitive internal URLs or customer hostnames you want masked.
 
 ## Documentation (`docs/`)
 

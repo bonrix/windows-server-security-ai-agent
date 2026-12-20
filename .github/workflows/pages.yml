@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p _site
           cp -r website/. _site/
+          cp -r audit-scripts _site/audit-scripts
           cp -r docs _site/docs
           cp -r presentations _site/presentations
           cp -r infographics _site/infographics
