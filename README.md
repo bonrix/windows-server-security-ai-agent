@@ -7,6 +7,30 @@
 
 ![Product Overview Poster](infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png)
 
+## Introduction
+
+**Software Requirements Document (SRD) — Windows Server Security Audit & Remediation Agent**  
+*AI-Security-Audit-Patch-Monitor-Agent • Conceptual & Functional Specification*
+
+### 1. Executive Summary & System Overview
+
+#### 1.1 Problem Statement
+System administrators maintaining **Windows Server 2016, 2019, and 2022** currently face a repetitive, error-prone manual workflow when auditing servers, fixing security issues, removing malicious code, or applying updates. Administrators must repeatedly copy commands from AI tools (such as ChatGPT), paste them into the server, copy the terminal output back to the AI, and repeat the cycle until remediation is complete.
+
+#### 1.2 Proposed Solution
+Build an AI-powered **Windows Server Security Audit & Malicious Code Removal Agent** installed directly on the target Windows Server as a standalone executable (`.exe`). Driven by a natural-language prompt, the agent communicates autonomously with an AI model using a structured JSON protocol to generate an audit plan, gather system diagnostics via PowerShell, display real-time progress and risk levels in a GUI, and apply approved remediations while maintaining full logs and session persistence across server reboots.
+
+#### 1.3 Target Environment & Technology Stack Options
+The system is designed to run directly on the target server with flexible implementation choices depending on deployment preference:
+
+| Component | Specification / Supported Options |
+| --- | --- |
+| **Target Operating Systems** | Windows Server 2016, Windows Server 2019, Windows Server 2022 |
+| **Execution Shell** | Exclusively Windows PowerShell (baseline PowerShell 5.1, with selectable support for newer versions) |
+| **Deployment Format** | Installable Windows executable (`.exe`) running locally on the target server |
+| **Architecture Option A (Web-Hosted Local UI)** | HTML frontend paired with a Python (FastAPI) or Node.js backend |
+| **Architecture Option B (Native Desktop)** | C# Windows desktop application |
+
 ## Project Structure
 
 ```text
