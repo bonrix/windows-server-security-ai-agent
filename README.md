@@ -2,6 +2,9 @@
 
 **AI Security Audit, Patch & Monitor Agent** — Architecture blueprints, software requirements, executive presentations, and visual infographics for designing and building an automated Windows Server security audit, patching, and remediation agent.
 
+> **Live Project Website:** [https://bonrix.github.io/windows-server-security-ai-agent/](https://bonrix.github.io/windows-server-security-ai-agent/)  
+> **Status:** Conceptual Stage — once the Alpha version completes real Windows Server testing, source code will be published in `src/` under **The Unlicense** (public domain).
+
 ![Product Overview Poster](infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png)
 
 ## Project Structure
@@ -12,6 +15,8 @@ windows-server-security-ai-agent/
 ├── docs/                 # Requirements and architecture evaluation documents (PDF)
 ├── presentations/        # Executive overview and visual slideshow decks (PDF)
 ├── infographics/         # Product poster, workflow, and architecture diagrams (PNG)
+├── website/              # Multi-page HTML/CSS/JS project website (GitHub Pages)
+├── .github/workflows/    # GitHub Actions deployment workflow for GitHub Pages
 ├── .gitignore            # Git ignore rules
 ├── LICENSE               # The Unlicense (Public Domain)
 └── README.md             # Project overview and navigation

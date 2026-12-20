@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical Specifications (SRD) — Windows Server Security AI Agent</title>
+  <meta name="description" content="Software Requirements Document summary including JSON communication protocol, PowerShell 5.1+ execution modes, criticality governance, GUI blueprint, and NFRs." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">Conceptual Stage</span>
+      <span>Source code will be published in this repository once the <strong>Alpha version</strong> completes real Windows Server testing &mdash; free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">View GitHub Repo &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architectures.html">Architectures</a>
+        <a href="specifications.html" class="active">Specifications</a>
+        <a href="resources.html">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-blue">Based on Software Requirements Document (6 Pages)</span>
+        <h1>Technical Specifications &amp; SRD Summary</h1>
+        <p>
+          Core functional requirements, structured AI&ndash;agent JSON protocol, PowerShell execution guardrails, GUI workspace blueprint, and non-functional reliability guarantees.
+        </p>
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="docs/Software%20Requirements%20Document%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Full SRD PDF</a>
+          <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View GitHub Repo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Environment & Stack -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Environment &amp; Stack</span>
+          <h2>Target Environment &amp; Implementation Options</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table style="min-width: 560px;">
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th>Specification / Supported Options</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Target Operating Systems</td>
+                <td>Windows Server 2016, Windows Server 2019, Windows Server 2022 (and 2025 in architecture evaluation)</td>
+              </tr>
+              <tr>
+                <td>Execution Shell</td>
+                <td>Exclusively <strong>Windows PowerShell</strong> (baseline <strong>PowerShell 5.1</strong>, with selectable newer versions injected into AI system prompt)</td>
+              </tr>
+              <tr>
+                <td>Deployment Format</td>
+                <td>Installable Windows executable (<code class="inline">.exe</code>) running locally (or paired with remote WinRM/SSH console mode)</td>
+              </tr>
+              <tr>
+                <td>Stack Option A (Web-Hosted Local UI)</td>
+                <td>HTML frontend paired with a Python (FastAPI) or Node.js backend</td>
+              </tr>
+              <tr>
+                <td>Stack Option B (Native Desktop)</td>
+                <td>C# Windows desktop application</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Providers & Execution Modes -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge badge-blue" style="margin-bottom: 10px;">Section 2.1</span>
+            <h3>AI Provider &amp; Reasoning Control</h3>
+            <ul class="clean-list" style="margin-top: 10px;">
+              <li><strong>OpenAI / ChatGPT API:</strong> Standard Inference APIs and WebSocket-based APIs for persistent sessions.</li>
+              <li><strong>Anthropic Claude API:</strong> Direct support for Claude model endpoints.</li>
+              <li><strong>Google Gemini API:</strong> Direct support for Gemini model endpoints.</li>
+              <li><strong>Dynamic Model Selection:</strong> Provider-scoped model dropdown menu.</li>
+              <li><strong>Thinking / Reasoning Level:</strong> Toggle &amp; level selector &mdash; <strong>ON by default</strong> to reduce faulty command generation.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-teal" style="margin-bottom: 10px;">Section 2.4 &amp; 2.5</span>
+            <h3>Execution Modes &amp; Safety Policies</h3>
+            <ul class="clean-list" style="margin-top: 10px;">
+              <li><strong>Command Mode:</strong> Step-by-step or small AI-requested batches (3&ndash;4 related commands with combined output).</li>
+              <li><strong>Script Mode (<code class="inline">.ps1</code>):</strong> Consolidated PowerShell script bundling 5&ndash;6 sequential operations executed as one file.</li>
+              <li><strong>Read-Only Policy:</strong> Auto-run diagnostic commands or require step-by-step confirmation.</li>
+              <li><strong>Criticality Approval Matrix:</strong> Independent Manual vs. Auto toggles for <strong>Low</strong>, <strong>Medium</strong>, and <strong>High / Critical</strong> write operations, plus a master Auto-Approve All switch.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- JSON Protocol -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 2.3</span>
+          <h2>Structured AI&ndash;Agent Communication Protocol (JSON)</h2>
+          <p>Every AI payload uses a strict JSON schema so the agent can programmatically validate intent, risk classification, and reboot pauses before execution.</p>
+        </div>
+
+        <div class="arch-detail-grid">
+          <div class="table-wrap">
+            <table style="min-width: 460px;">
+              <thead>
+                <tr>
+                  <th>JSON Field</th>
+                  <th>Purpose / Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code class="inline">execution_type</code></td>
+                  <td>Indicates an inline command, batch of commands, or a <code class="inline">.ps1</code> script file.</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">payload</code></td>
+                  <td>The exact PowerShell command(s) or <code class="inline">.ps1</code> script content to execute.</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">description</code></td>
+                  <td>Plain-English explanation of what the command does and why.</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">access_mode</code></td>
+                  <td><code class="inline">Read-Only</code> (diagnostic) or <code class="inline">Write / Editable</code> (system-modifying).</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">criticality</code></td>
+                  <td>Risk classification for write actions: <strong>Low</strong>, <strong>Medium</strong>, or <strong>High / Critical</strong>.</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">requires_pause</code></td>
+                  <td>Boolean flag halting execution for manual steps (snapshot or reboot).</td>
+                </tr>
+                <tr>
+                  <td><code class="inline">pause_reason</code></td>
+                  <td>Highlighted instruction explaining why execution paused.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>Illustrative JSON Payload</span>
+              <button type="button" class="copy-btn" data-copy-target="sample-json">Copy</button>
+            </div>
+            <pre id="sample-json">{
+  "execution_type": "inline_command",
+  "payload": "Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol -NoRestart",
+  "description": "Disables the legacy SMBv1 protocol to close known remote code execution risks.",
+  "access_mode": "Write",
+  "criticality": "High / Critical",
+  "requires_pause": true,
+  "pause_reason": "Take a VM snapshot before applying, then restart the server to finalize removal."
+}</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUI Blueprint Wireframe -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 3</span>
+          <h2>GUI Workspace Blueprint</h2>
+          <p>A clean two-column workspace separating governance controls on the left from the live prompt, alerts, and command cards on the right.</p>
+        </div>
+
+        <div class="gui-mock">
+          <div class="gui-topbar">
+            <span>Windows Server Security Audit Agent</span>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <span class="badge badge-teal" style="background: rgba(15,118,110,0.28); color: #99f6e4; border-color: rgba(153,246,228,0.4);">Session: Active</span>
+              <span class="badge badge-slate" style="background: rgba(255,255,255,0.12); color: #f8fafc; border-color: rgba(255,255,255,0.25);">WS 2022 &bull; Settings</span>
+            </div>
+          </div>
+          <div class="gui-body">
+            <aside class="gui-sidebar">
+              <h5>Execution Environment</h5>
+              <div class="gui-row"><span>PowerShell Ver:</span><strong>5.1 &#9662;</strong></div>
+              <div class="gui-row"><span>Exec Mode:</span><strong>Command Mode</strong></div>
+
+              <h5>Permissions &amp; Safety</h5>
+              <div class="gui-row"><span>Read-Only Audit:</span><strong>Auto-run</strong></div>
+              <div class="gui-row"><span>Low Write:</span><span class="cell-good">Auto</span></div>
+              <div class="gui-row"><span>Medium Write:</span><span class="cell-warn">Manual</span></div>
+              <div class="gui-row"><span>Critical Write:</span><span class="cell-bad">Manual</span></div>
+
+              <h5>Session &amp; Logs</h5>
+              <div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                <span class="btn btn-secondary btn-sm" style="pointer-events: none;">Resume Last Session</span>
+                <span class="btn btn-secondary btn-sm" style="pointer-events: none;">Open Logs Folder</span>
+              </div>
+            </aside>
+            <div class="gui-main">
+              <div class="gui-alert">
+                &#9888; Action Required: Take a VM snapshot / restart server before finalizing Step 2 &mdash; Resume button ready after reboot.
+              </div>
+              <div class="gui-step-card">
+                <div class="gui-step-head">
+                  <strong>Step 1: Check open ports &amp; listening services</strong>
+                  <span class="badge badge-blue">READ-ONLY</span>
+                </div>
+                <p style="margin: 0; color: var(--ink-secondary); font-size: 0.82rem;">Status: Completed (0 errors) &bull; Output streamed directly to AI context &amp; <code class="inline">audit_log.txt</code>.</p>
+              </div>
+              <div class="gui-step-card critical">
+                <div class="gui-step-head">
+                  <strong>Step 2: Disable legacy SMBv1 protocol</strong>
+                  <span class="badge badge-rose">WRITE &bull; CRITICAL</span>
+                </div>
+                <p style="margin: 0 0 10px; color: var(--ink-secondary); font-size: 0.82rem;">Warning: May disrupt legacy file shares. Explicit administrator confirmation required in Manual Mode.</p>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <span class="btn btn-primary btn-sm" style="pointer-events: none;">Apply Command</span>
+                  <span class="btn btn-secondary btn-sm" style="pointer-events: none;">Skip</span>
+                  <span class="btn btn-secondary btn-sm" style="pointer-events: none;">Stop Agent</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NFRs & Logging -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Section 2.7 &amp; 4</span>
+          <h2>Logging, Recovery &amp; Non-Functional Requirements</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Security &amp; Least Surprise</h3>
+            <p>Write/edit commands always display plain-English intent and color-coded criticality before execution in Manual Mode. Thinking Level remains enabled by default.</p>
+          </article>
+          <article class="card">
+            <h3>Fault Tolerance &amp; Recovery</h3>
+            <p>Session state and conversation history are persisted incrementally after every step so sudden reboots never corrupt logs or lose audit context.</p>
+          </article>
+          <article class="card">
+            <h3>Compliance Auditability</h3>
+            <p>Dedicated local directory stores plain-text (<code class="inline">.txt</code>) logs for executed commands/scripts, <code class="inline">stdout</code>/<code class="inline">stderr</code> output, and full AI request/response records.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

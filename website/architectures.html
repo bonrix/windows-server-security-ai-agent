@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architectures &amp; Comparison — Windows Server Security AI Agent</title>
+  <meta name="description" content="Comparative analysis of Architecture 1, 2, 2.1, and 3 for deploying an AI-powered Windows Server Security Audit &amp; Remediation Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">Conceptual Stage</span>
+      <span>Source code will be published in this repository once the <strong>Alpha version</strong> completes real Windows Server testing &mdash; free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">View GitHub Repo &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architectures.html" class="active">Architectures</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="resources.html">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-blue">Based on Architecture Evaluation PDF (11 Pages)</span>
+        <h1>Architecture Evaluation &amp; Comparison</h1>
+        <p>
+          Selecting the right deployment model balances four enterprise realities: blast radius on a compromised host, firewall and network friction, human-in-the-loop usability, and multi-server scalability.
+        </p>
+        <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="docs/Architecture%20Evaluation%20%26%20Comparison%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Download Full PDF Report</a>
+          <a href="presentations/CTO%20Executive%20Overview%20Presentation%20-%20AI-Security-Audit-Patch-Monitor-Agent1.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">CTO Executive Deck</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Architecture Explorer -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Interactive Explorer</span>
+          <h2>Explore Each Candidate Architecture</h2>
+          <p>Select an architecture below to view its visual diagram, merits, demerits, and real-world operational challenges.</p>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="arch1">Arch 1: Native On-Server .exe</button>
+          <button type="button" class="tab-btn" data-tab="arch2">Arch 2: Remote AI Coding Agent</button>
+          <button type="button" class="tab-btn" data-tab="arch21">Arch 2.1: Multi-Server Console</button>
+          <button type="button" class="tab-btn" data-tab="arch3">Arch 3: Cloud + Localhost Bridge</button>
+        </div>
+
+        <!-- Arch 1 -->
+        <div class="tab-panel active" data-panel="arch1">
+          <div class="arch-detail-grid">
+            <div>
+              <div class="infographic-frame"
+                   data-lightbox="infographics/Architecture%201%20-%20Native%20On-Server%20Executable%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                   data-caption="Architecture 1 — Native On-Server Executable">
+                <img src="infographics/Architecture%201%20-%20Native%20On-Server%20Executable%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                     alt="Architecture 1 Native On-Server Executable Infographic" />
+                <div class="infographic-caption">
+                  <span>Architecture 1 — Native On-Server All-in-One Executable</span>
+                  <span class="zoom-hint">Click to enlarge &nearr;</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="card">
+                <span class="badge badge-blue" style="margin-bottom: 10px;">Local Admin Thick Client</span>
+                <h3>Native On-Server Executable (<code class="inline">.exe</code>)</h3>
+                <p>
+                  A self-contained executable (C#/WPF or packaged local runtime) installed directly on the target Windows Server (2016/2019/2022/2025) with Local Administrator/SYSTEM privileges and outbound-only HTTPS/WSS to public, enterprise, or on-prem LLMs.
+                </p>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--accent);">Key Merits</h3>
+                <ul class="clean-list">
+                  <li><strong>Zero inbound firewall changes:</strong> Outbound HTTPS/WSS only.</li>
+                  <li><strong>Zero network latency:</strong> Local disk-speed access to Event Logs &amp; Registry.</li>
+                  <li><strong>Air-gap friendly:</strong> Connects cleanly to internal on-prem GPUs/LLMs.</li>
+                  <li><strong>Purpose-built security UX:</strong> Dedicated risk badges &amp; JSON guardrails.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--danger);">Demerits &amp; Real-Life Challenges</h3>
+                <ul class="clean-list">
+                  <li><strong>Compromised host paradox:</strong> Active malware could kill the agent, alter logs, or steal stored API keys.</li>
+                  <li><strong>AV/EDR false positives:</strong> Unsigned binaries spawning elevated PowerShell may be quarantined without EV signing.</li>
+                  <li><strong>Scale &amp; Server Core:</strong> Requires desktop session (no headless Server Core) and separate rollout tooling at scale.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arch 2 -->
+        <div class="tab-panel" data-panel="arch2">
+          <div class="arch-detail-grid">
+            <div>
+              <div class="infographic-frame"
+                   data-lightbox="infographics/Architecture%202%20-%20Remote%20AI%20Coding%20Agent%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                   data-caption="Architecture 2 — Workstation Coding-Agent + Remote PowerShell">
+                <img src="infographics/Architecture%202%20-%20Remote%20AI%20Coding%20Agent%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                     alt="Architecture 2 Remote AI Coding Agent Infographic" />
+                <div class="infographic-caption">
+                  <span>Architecture 2 — Remote AI Coding Agent</span>
+                  <span class="zoom-hint">Click to enlarge &nearr;</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="card">
+                <span class="badge badge-slate" style="margin-bottom: 10px;">Prototyping &amp; Ad-Hoc IR</span>
+                <h3>Workstation Coding-Agent + Remote PowerShell</h3>
+                <p>
+                  No AI brain or GUI runs on the Windows Server. All intelligence lives on the expert&rsquo;s workstation via Cursor, Claude Code, Codex, or Antigravity connecting over WinRM (TCP 5985/5986) or OpenSSH (TCP 22).
+                </p>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--accent);">Key Merits</h3>
+                <ul class="clean-list">
+                  <li><strong>Fastest time to value:</strong> Reuses mature tool-calling loops with minimal custom code.</li>
+                  <li><strong>Clean trust separation:</strong> API keys and transcripts stay off infected servers.</li>
+                  <li><strong>Survives server reboots:</strong> Agent keeps running on the workstation.</li>
+                  <li><strong>Windows Server Core ready:</strong> Zero GUI needed on the target host.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--danger);">Demerits &amp; Real-Life Challenges</h3>
+                <ul class="clean-list">
+                  <li><strong>Inbound port exposure:</strong> Requires WinRM/SSH behind VPN or strict IP allowlists.</li>
+                  <li><strong>No specialized governance:</strong> Generic coding tools lack native Low/Medium/Critical Windows policy gates.</li>
+                  <li><strong>WinRM &amp; lockout risks:</strong> Double-hop restrictions on non-domain hosts, firewall lockout, and prompt-injection risks.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arch 2.1 -->
+        <div class="tab-panel" data-panel="arch21">
+          <div class="arch-detail-grid">
+            <div>
+              <div class="infographic-frame"
+                   data-lightbox="infographics/Architecture%202.1%20-%20Specialized%20Multi-Server%20Security%20Console%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                   data-caption="Architecture 2.1 — Specialized Multi-Server Security Console">
+                <img src="infographics/Architecture%202.1%20-%20Specialized%20Multi-Server%20Security%20Console%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                     alt="Architecture 2.1 Specialized Multi-Server Security Console Infographic" />
+                <div class="infographic-caption">
+                  <span>Architecture 2.1 — Workstation Multi-Server Security Console</span>
+                  <span class="zoom-hint">Click to enlarge &nearr;</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="card">
+                <span class="badge badge-teal" style="margin-bottom: 10px;">Recommended for Multi-Server Fleets</span>
+                <h3>Specialized Multi-Server Security Console</h3>
+                <p>
+                  Combines the purpose-built security GUI and JSON safety gates of Arch 1 with the off-host isolation of Arch 2. Each connected server runs in an isolated <strong>1-to-1 session</strong> pairing one remote PowerShell channel with one dedicated AI thread.
+                </p>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--accent);">Key Merits</h3>
+                <ul class="clean-list">
+                  <li><strong>Best-of-both-worlds security:</strong> Dedicated UX + off-host resilience against compromised servers.</li>
+                  <li><strong>True parallel concurrency:</strong> Manage 1 to 20+ servers in isolated SSH-style tabs.</li>
+                  <li><strong>Zero server footprint:</strong> Works on headless Windows Server Core with no browser/GUI on target.</li>
+                  <li><strong>Zero browser/CORS friction:</strong> Direct LLM API or internal on-prem LLM support.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--danger);">Demerits &amp; Real-Life Challenges</h3>
+                <ul class="clean-list">
+                  <li><strong>Workstation as high-value target:</strong> Requires OS vault encryption (DPAPI), MFA, and JIT credentials.</li>
+                  <li><strong>Concurrent operator load:</strong> Needs bold hostname &amp; PROD/STAGING banners to prevent cross-tab mistakes.</li>
+                  <li><strong>API rate limits &amp; WAN speed:</strong> Parallel reasoning sessions consume tokens faster; remote log scans need server-side filtering.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arch 3 -->
+        <div class="tab-panel" data-panel="arch3">
+          <div class="arch-detail-grid">
+            <div>
+              <div class="infographic-frame"
+                   data-lightbox="infographics/Architecture%203%20-%20Cloud%20Browser%20%2B%20Localhost%20Admin%20Bridge%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                   data-caption="Architecture 3 — Browser-Orchestrated Cloud Panel + Localhost Admin Bridge">
+                <img src="infographics/Architecture%203%20-%20Cloud%20Browser%20%2B%20Localhost%20Admin%20Bridge%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+                     alt="Architecture 3 Cloud Browser + Localhost Admin Bridge Infographic" />
+                <div class="infographic-caption">
+                  <span>Architecture 3 — Cloud Browser + Localhost Admin Bridge</span>
+                  <span class="zoom-hint">Click to enlarge &nearr;</span>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 18px;">
+              <div class="card">
+                <span class="badge badge-amber" style="margin-bottom: 10px;">Future Commercial SaaS / MSP</span>
+                <h3>Cloud Browser + Localhost Admin Bridge</h3>
+                <p>
+                  A SaaS-style hybrid architecture where the GUI and RBAC live in a centralized cloud portal, browser JavaScript orchestrates the AI loop, and a lightweight Local Admin Bridge executes elevated PowerShell on <code class="inline">http://localhost:9090</code>.
+                </p>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--accent);">Key Merits</h3>
+                <ul class="clean-list">
+                  <li><strong>Instant UI &amp; prompt updates:</strong> Ship improvements via the cloud without reinstalling the bridge.</li>
+                  <li><strong>Built-in monetization:</strong> Supports both BYOK and SaaS credit top-up / pay-as-you-go billing.</li>
+                  <li><strong>Centralized org visibility:</strong> Aggregates multi-server audit logs for CTOs &amp; SOC teams.</li>
+                  <li><strong>No inbound firewall ports:</strong> Listens strictly on loopback <code class="inline">127.0.0.1</code>.</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3 style="color: var(--danger);">Demerits &amp; Real-Life Challenges</h3>
+                <ul class="clean-list">
+                  <li><strong>Browser lifecycle fragility:</strong> Closing the tab or rebooting terminates the running orchestration loop.</li>
+                  <li><strong>Chrome LNA / CORS / ESC blocks:</strong> Strict browser security blocks <code class="inline">https://</code> cloud calls to <code class="inline">http://localhost</code>.</li>
+                  <li><strong>Localhost drive-by risk:</strong> Requires strict origin checks and short-lived cryptographic pairing tokens.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Comparison Matrix -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Decision Matrix</span>
+          <h2>Side-by-Side Comparison Across 10 Dimensions</h2>
+          <p>Directly reproduced from Section 5 of the Architecture Evaluation &amp; Comparison PDF.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Evaluation Dimension</th>
+                <th>Arch 1: Native On-Server .exe</th>
+                <th>Arch 2: Coding Agent + Remote PS</th>
+                <th>Arch 2.1: Multi-Server Console</th>
+                <th>Arch 3: Cloud Browser + Bridge</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inbound Firewall Exposure</td>
+                <td class="cell-good">None (Outbound HTTPS only)</td>
+                <td class="cell-bad">High (WinRM 5986 / SSH 22 or VPN)</td>
+                <td class="cell-bad">High (WinRM 5986 / SSH 22 or VPN)</td>
+                <td class="cell-good">None (Loopback 127.0.0.1:9090)</td>
+              </tr>
+              <tr>
+                <td>Dedicated Security GUI &amp; Risk Gates</td>
+                <td class="cell-good">Excellent (Purpose-built)</td>
+                <td class="cell-bad">Poor (Generic IDE/CLI prompts)</td>
+                <td class="cell-good">Excellent (Purpose-built + multi-tab)</td>
+                <td class="cell-good">Excellent (Rich cloud dashboard)</td>
+              </tr>
+              <tr>
+                <td>Multi-Server Concurrency</td>
+                <td class="cell-bad">Poor (1 server per RDP session)</td>
+                <td class="cell-warn">Limited (Ad-hoc CLI/IDE tabs)</td>
+                <td class="cell-good">Excellent (Parallel 1-to-1 AI + PS)</td>
+                <td class="cell-warn">Moderate (1 browser per server)</td>
+              </tr>
+              <tr>
+                <td>Dashboard &amp; Compliance Reporting</td>
+                <td class="cell-warn">Basic (Single-server local logs)</td>
+                <td class="cell-bad">None (Raw chat transcripts)</td>
+                <td class="cell-good">Strong (Multi-server local dashboard)</td>
+                <td class="cell-good">Excellent (Org-wide cloud dashboard)</td>
+              </tr>
+              <tr>
+                <td>Resilience on Infected Server</td>
+                <td class="cell-bad">Low (Agent &amp; keys share host)</td>
+                <td class="cell-good">High (Off-host on workstation)</td>
+                <td class="cell-good">High (Off-host on workstation)</td>
+                <td class="cell-warn">Low&ndash;Medium (Bridge on host)</td>
+              </tr>
+              <tr>
+                <td>Server Reboot Continuity</td>
+                <td class="cell-warn">Moderate (Reloads after RDP)</td>
+                <td class="cell-good">Excellent (Workstation stays alive)</td>
+                <td class="cell-good">Excellent (Auto-reconnects per tab)</td>
+                <td class="cell-bad">Poor (Reboot kills browser JS)</td>
+              </tr>
+              <tr>
+                <td>Windows Server Core Support</td>
+                <td class="cell-bad">No (Needs desktop GUI)</td>
+                <td class="cell-good">Yes (Headless friendly)</td>
+                <td class="cell-good">Yes (Headless friendly)</td>
+                <td class="cell-bad">No (Needs browser unless tunneled)</td>
+              </tr>
+              <tr>
+                <td>Browser / CORS / LNA Friction</td>
+                <td class="cell-good">None</td>
+                <td class="cell-good">None</td>
+                <td class="cell-good">None</td>
+                <td class="cell-bad">High (LNA, Safari blocks, ESC)</td>
+              </tr>
+              <tr>
+                <td>SaaS Monetization (Top-Up / BYOK)</td>
+                <td class="cell-warn">Moderate (BYOK easy)</td>
+                <td class="cell-bad">None (3rd-party IDE subs)</td>
+                <td class="cell-warn">Moderate (BYOK / Enterprise)</td>
+                <td class="cell-good">Excellent (Native SaaS &amp; RBAC)</td>
+              </tr>
+              <tr>
+                <td>Enterprise / CTO Trust &amp; Privacy</td>
+                <td class="cell-good">High (Direct / on-prem LLM)</td>
+                <td class="cell-warn">Medium (Depends on IDE vendor)</td>
+                <td class="cell-good">High (Direct / on-prem, zero SaaS)</td>
+                <td class="cell-warn">Medium (Trust in cloud panel)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Rollout Strategy -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Recommended Strategy</span>
+          <h2>Unified Rollout Built on <code class="inline">IPowerShellTransport</code></h2>
+          <p>Share the same specialized security GUI, JSON policy engine, criticality gates, AI connectors, and audit logger across two pluggable transport modes.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge badge-blue" style="margin-bottom: 10px;">Primary Mode A</span>
+            <h3><code class="inline">LocalTransport</code> (Architecture 1)</h3>
+            <p>Runs directly on isolated or air-gapped Windows Servers with zero inbound firewall ports &mdash; ideal for single-server open-source evaluation and strict DMZ environments.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-teal" style="margin-bottom: 10px;">Primary Mode B</span>
+            <h3><code class="inline">RemoteWinRMTransport</code> / <code class="inline">RemoteSSHTransport</code> (Arch 2.1)</h3>
+            <p>Runs from the security engineer&rsquo;s workstation to manage 1&ndash;20+ Windows Servers in parallel 1-to-1 AI sessions with off-host resilience and Server Core support.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-slate" style="margin-bottom: 10px;">Internal Helper</span>
+            <h3>Architecture 2 (Prototyping &amp; Emergency IR)</h3>
+            <p>Recommended strictly for rapid internal prototyping or emergency incident response before the custom security GUI is finalized.</p>
+          </article>
+          <article class="card">
+            <span class="badge badge-amber" style="margin-bottom: 10px;">Future SaaS Upgrade</span>
+            <h3>Architecture 3 Evolved (Outbound WebSocket/gRPC Service)</h3>
+            <p>For a future multi-tenant MSP/SaaS platform, replace the browser-to-<code class="inline">localhost:9090</code> bridge with a persistent outbound Windows Service to eliminate inbound ports and browser blocks.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

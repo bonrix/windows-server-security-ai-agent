@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documents, Presentations &amp; Infographics — Windows Server Security AI Agent</title>
+  <meta name="description" content="Download PDF documentation, executive presentations, and browse all architecture infographics for the Windows Server Security AI Agent." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">Conceptual Stage</span>
+      <span>Source code will be published in this repository once the <strong>Alpha version</strong> completes real Windows Server testing &mdash; free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">View GitHub Repo &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architectures.html">Architectures</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="resources.html" class="active">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge-teal">Public Domain Resource Hub</span>
+        <h1>Documents, Presentations &amp; Infographics</h1>
+        <p>
+          Direct access to every PDF specification, executive presentation deck, architecture diagram, and the public GitHub repository. Everything is free to clone, modify, and rebrand under The Unlicense.
+        </p>
+      </div>
+    </section>
+
+    <!-- Repository & License Card -->
+    <section class="section" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="callout">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+            <div style="max-width: 740px;">
+              <span class="badge badge-amber" style="margin-bottom: 8px;">Conceptual Stage &bull; Public Domain</span>
+              <h3>GitHub Repository &amp; Free License</h3>
+              <p>
+                Once the <strong>Alpha version</strong> is ready after real Windows Server testing, source code will be published inside <code class="inline">src/</code>.
+                <strong>License: The Unlicense</strong> &mdash; anyone can freely copy, clone, modify, distribute, sell, or rebrand it for commercial or non-commercial use with <strong>no attribution required</strong>.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="btn btn-dark">Open GitHub Repo</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener" class="btn btn-secondary">Read LICENSE</a>
+            </div>
+          </div>
+
+          <div class="code-card" style="margin-top: 18px;">
+            <div class="code-header">
+              <span>Clone Repository</span>
+              <button type="button" class="copy-btn" data-copy-target="clone-cmd">Copy</button>
+            </div>
+            <pre id="clone-cmd">git clone https://github.com/bonrix/windows-server-security-ai-agent.git</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentation PDFs -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Documentation (<code class="inline">docs/</code>)</span>
+          <h2>Technical PDF Documents</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-blue">PDF &bull; 6 Pages</span>
+                <span class="badge badge-slate">SRD</span>
+              </div>
+              <h3>Software Requirements Document</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Windows Server Security Audit &amp; Remediation Agent &mdash; covers problem statement, target environments, OpenAI/Claude/Gemini configuration, JSON communication protocol, PowerShell 5.1+ modes, criticality gates, reboot persistence, GUI blueprint, and NFRs.
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="docs/Software%20Requirements%20Document%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open / Download PDF</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/docs/Software%20Requirements%20Document%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-blue">PDF &bull; 11 Pages</span>
+                <span class="badge badge-slate">Architecture</span>
+              </div>
+              <h3>Architecture Evaluation &amp; Comparison</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Detailed technical writeups, block diagrams, merits, demerits, real-life operational challenges, 10-dimension comparison matrix, and unified <code class="inline">IPowerShellTransport</code> rollout recommendation for Architectures 1, 2, 2.1, and 3.
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="docs/Architecture%20Evaluation%20%26%20Comparison%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open / Download PDF</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/docs/Architecture%20Evaluation%20%26%20Comparison%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presentations -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Presentations (<code class="inline">presentations/</code>)</span>
+          <h2>Executive &amp; Visual Slide Decks</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-teal">Presentation PDF</span>
+                <span class="badge badge-slate">Executive</span>
+              </div>
+              <h3>CTO Executive Overview Presentation</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Concise leadership presentation summarizing the business problem, agentic approach, security governance, and architectural trade-offs for CTOs and CISOs.
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="presentations/CTO%20Executive%20Overview%20Presentation%20-%20AI-Security-Audit-Patch-Monitor-Agent1.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Presentation PDF</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/presentations/CTO%20Executive%20Overview%20Presentation%20-%20AI-Security-Audit-Patch-Monitor-Agent1.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub</a>
+            </div>
+          </article>
+
+          <article class="resource-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-teal">Presentation PDF</span>
+                <span class="badge badge-slate">Visual Deck</span>
+              </div>
+              <h3>Visual Slideshow Overview</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Illustrated visual slideshow walking through the AI-Security-Audit-Patch-Monitor-Agent concept, workflows, and deployment models.
+              </p>
+            </div>
+            <div class="resource-actions">
+              <a href="presentations/Visual%20Slideshow%20Overview%20-%20AI-Security-Audit-Patch-Monitor-Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open Slideshow PDF</a>
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/presentations/Visual%20Slideshow%20Overview%20-%20AI-Security-Audit-Patch-Monitor-Agent.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infographics Gallery -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Infographics (<code class="inline">infographics/</code>)</span>
+          <h2>Visual Architecture &amp; Product Gallery</h2>
+          <p>Click any infographic below to inspect it at full resolution.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="infographic-frame"
+               data-lightbox="infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Product Overview Poster — AI-Security-Audit-Patch-Monitor-Agent">
+            <img src="infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Product Overview Poster" />
+            <div class="infographic-caption">
+              <span><strong>Product Overview Poster</strong></span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+
+          <div class="infographic-frame"
+               data-lightbox="infographics/Architecture%20%26%20Workflow%20Infographic%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Architecture &amp; Workflow Infographic">
+            <img src="infographics/Architecture%20%26%20Workflow%20Infographic%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Architecture and Workflow Infographic" />
+            <div class="infographic-caption">
+              <span><strong>Architecture &amp; Workflow Infographic</strong></span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+
+          <div class="infographic-frame"
+               data-lightbox="infographics/Architecture%201%20-%20Native%20On-Server%20Executable%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Architecture 1 — Native On-Server Executable">
+            <img src="infographics/Architecture%201%20-%20Native%20On-Server%20Executable%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Architecture 1 Native On-Server Executable" />
+            <div class="infographic-caption">
+              <span><strong>Architecture 1</strong> &mdash; Native On-Server Executable</span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+
+          <div class="infographic-frame"
+               data-lightbox="infographics/Architecture%202%20-%20Remote%20AI%20Coding%20Agent%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Architecture 2 — Remote AI Coding Agent">
+            <img src="infographics/Architecture%202%20-%20Remote%20AI%20Coding%20Agent%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Architecture 2 Remote AI Coding Agent" />
+            <div class="infographic-caption">
+              <span><strong>Architecture 2</strong> &mdash; Remote AI Coding Agent</span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+
+          <div class="infographic-frame"
+               data-lightbox="infographics/Architecture%202.1%20-%20Specialized%20Multi-Server%20Security%20Console%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Architecture 2.1 — Specialized Multi-Server Security Console">
+            <img src="infographics/Architecture%202.1%20-%20Specialized%20Multi-Server%20Security%20Console%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Architecture 2.1 Specialized Multi-Server Security Console" />
+            <div class="infographic-caption">
+              <span><strong>Architecture 2.1</strong> &mdash; Multi-Server Security Console</span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+
+          <div class="infographic-frame"
+               data-lightbox="infographics/Architecture%203%20-%20Cloud%20Browser%20%2B%20Localhost%20Admin%20Bridge%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               data-caption="Architecture 3 — Cloud Browser + Localhost Admin Bridge">
+            <img src="infographics/Architecture%203%20-%20Cloud%20Browser%20%2B%20Localhost%20Admin%20Bridge%20-%20AI-Security-Audit-Patch-Monitor-Agent.png" alt="Architecture 3 Cloud Browser + Localhost Admin Bridge" />
+            <div class="infographic-caption">
+              <span><strong>Architecture 3</strong> &mdash; Cloud Browser + Localhost Bridge</span>
+              <span class="zoom-hint">Enlarge &nearr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

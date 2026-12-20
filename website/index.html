@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows Server Security AI Agent — Executive Overview</title>
+  <meta name="description" content="Conceptual blueprint, software requirements, and architecture comparison for an AI-powered Windows Server Security Audit, Patch &amp; Monitor Agent. Public Domain (The Unlicense)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">Conceptual Stage</span>
+      <span>Architecture &amp; SRD published now. Source code will be released here once the <strong>Alpha version</strong> completes real Windows Server testing — free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">View GitHub Repo &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" class="active">Overview</a>
+        <a href="architectures.html">Architectures</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="resources.html">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="badge badge-amber">Status: Conceptual Stage</span>
+            <span class="badge badge-teal">License: The Unlicense (Public Domain)</span>
+          </div>
+          <h1>AI-Powered <span class="highlight">Windows Server</span> Security Audit &amp; Remediation Agent</h1>
+          <p class="hero-lead">
+            A structured blueprint for eliminating repetitive copy-paste AI administration across <strong>Windows Server 2016, 2019, 2022, and 2025</strong> — combining multi-LLM reasoning, strict PowerShell 5.1+ execution, JSON safety guardrails, and human-in-the-loop criticality approvals.
+          </p>
+          <div class="hero-actions">
+            <a href="architectures.html" class="btn btn-primary">Explore 4 Architectures</a>
+            <a href="resources.html" class="btn btn-secondary">PDFs &amp; Presentations</a>
+            <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="btn btn-dark">GitHub Repository</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <strong>4 Architectures</strong>
+              <span>Evaluated across 10 enterprise criteria</span>
+            </div>
+            <div class="metric">
+              <strong>3 LLM Providers</strong>
+              <span>OpenAI, Claude &amp; Gemini (or on-prem)</span>
+            </div>
+            <div class="metric">
+              <strong>100% Free License</strong>
+              <span>No attribution required (Unlicense)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-media-card"
+             data-lightbox="infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+             data-caption="Product Overview Poster — AI-Security-Audit-Patch-Monitor-Agent">
+          <img src="infographics/Product%20Overview%20Poster%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               alt="Product Overview Poster for AI-Security-Audit-Patch-Monitor-Agent" />
+          <div class="hero-media-caption">
+            <span>Product Overview Poster</span>
+            <strong style="color: var(--primary);">Click to enlarge &nearr;</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Conceptual Stage & License Notice -->
+    <section class="section" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="callout-amber">
+          <h3>Project Status: Conceptual Stage &amp; Open Public-Domain Release</h3>
+          <p>
+            This project is currently in the <strong>Conceptual Stage</strong>. The documentation, software requirements specification (SRD), architecture evaluation, executive presentations, and visual infographics are published openly for CTO review and community feedback. Once the <strong>Alpha version</strong> is validated through <strong>real Windows Server testing</strong>, the complete source code will be published inside this repository&rsquo;s <code class="inline">src/</code> folder.
+          </p>
+          <p style="margin-top: 10px;">
+            <strong>License — The Unlicense:</strong> Anyone can freely copy, clone, modify, distribute, sell, or rebrand it for commercial or non-commercial use with <strong>no attribution required</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem & Solution Pillars -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Executive Context</span>
+          <h2>Replacing Manual AI Copy-Paste With Governed Automation</h2>
+          <p>
+            Administrators securing Windows Server fleets today repeatedly copy commands from AI chat tools, paste them into RDP terminals, and paste raw output back. This blueprint turns that loop into a safe, auditable, reboot-resilient workflow.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">PS</div>
+            <h3>PowerShell-Only Enforcement</h3>
+            <p>
+              Executes strictly via Windows PowerShell (defaulting to baseline <strong>PowerShell 5.1</strong> with selectable newer versions injected into the AI system prompt) across Windows Server 2016, 2019, 2022, and 2025.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon teal">{}</div>
+            <h3>Structured JSON Protocol</h3>
+            <p>
+              Every AI instruction follows a strict JSON contract declaring <code class="inline">execution_type</code>, <code class="inline">access_mode</code>, <code class="inline">criticality</code>, and <code class="inline">requires_pause</code> so the agent enforces policy programmatically.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon amber">!</div>
+            <h3>Human-in-the-Loop Risk Gates</h3>
+            <p>
+              Separate <strong>Read-Only</strong> diagnostic permissions from <strong>Write/Edit</strong> remediation rules across Low, Medium, and High/Critical risk tiers — with Manual approval or Auto mode per tier.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">AI</div>
+            <h3>Multi-LLM &amp; Reasoning Control</h3>
+            <p>
+              Supports <strong>OpenAI / ChatGPT</strong> (Inference &amp; WebSocket APIs), <strong>Anthropic Claude</strong>, and <strong>Google Gemini</strong> — plus enterprise gateways or air-gapped on-prem LLMs. Thinking Level defaults to <strong>ON</strong>.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon teal">&#8635;</div>
+            <h3>Post-Reboot Session Persistence</h3>
+            <p>
+              Saves active session ID and full AI context incrementally to disk after every step. When snapshots or OS restarts are required, the agent pauses cleanly and resumes right where it stopped.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon amber">&#128196;</div>
+            <h3>Plain-Text Audit Trail</h3>
+            <p>
+              Archives every session into human-readable <code class="inline">.txt</code> files covering the <strong>Command Log</strong>, <strong>Output &amp; Error Log</strong> (<code class="inline">stdout</code>/<code class="inline">stderr</code>), and complete <strong>AI Interaction Log</strong>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step Agentic Workflow -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-kicker">Operational Flow</span>
+          <h2>5-Stage Agentic Audit &amp; Remediation Loop</h2>
+          <p>
+            From a single natural-language prompt to verified, policy-approved remediation and compliance logging.
+          </p>
+        </div>
+
+        <div class="steps-grid" style="margin-bottom: 36px;">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Prompt Initiation</h4>
+            <p>Admin enters an objective in plain English (e.g., <em>&ldquo;Audit this Windows Server and detect malicious code&rdquo;</em>).</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Plan Generation</h4>
+            <p>AI receives system context (PowerShell version) and returns a step-by-step Audit &amp; Remediation Plan.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Read-Only Diagnostics</h4>
+            <p>Agent runs non-destructive PowerShell checks to inspect ports, services, registry, defender, and event logs.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h4>Output Feedback Loop</h4>
+            <p><code class="inline">stdout</code> and <code class="inline">stderr</code> are captured and returned to the AI automatically for iterative root-cause analysis.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">5</div>
+            <h4>Approved Remediation</h4>
+            <p>State-changing commands trigger criticality badges, pause banners (if reboot/snapshot needed), and approval gates.</p>
+          </div>
+        </div>
+
+        <div class="infographic-frame"
+             data-lightbox="infographics/Architecture%20%26%20Workflow%20Infographic%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+             data-caption="Architecture &amp; Workflow Infographic — AI-Security-Audit-Patch-Monitor-Agent">
+          <img src="infographics/Architecture%20%26%20Workflow%20Infographic%20-%20AI-Security-Audit-Patch-Monitor-Agent.png"
+               alt="Architecture and Workflow Infographic for AI-Security-Audit-Patch-Monitor-Agent" />
+          <div class="infographic-caption">
+            <span><strong>Architecture &amp; Workflow Infographic</strong> — End-to-end orchestration, safety policies, and remediation loop</span>
+            <span class="zoom-hint">Click to enlarge &nearr;</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Strategy -->
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          <span class="badge badge-blue" style="margin-bottom: 10px;">CTO Recommendation</span>
+          <h3>Unified Codebase: Architecture 1 + Architecture 2.1</h3>
+          <p>
+            The architecture evaluation recommends building a single shared security GUI, JSON policy engine, criticality gate, AI connector layer, and audit logger over a pluggable <code class="inline">IPowerShellTransport</code> interface:
+            <strong><code class="inline">LocalTransport</code> (Arch 1)</strong> for air-gapped or single-server zero-inbound deployments, and
+            <strong><code class="inline">RemoteWinRMTransport</code> / <code class="inline">RemoteSSHTransport</code> (Arch 2.1)</strong> for parallel multi-server administration from a trusted workstation.
+          </p>
+          <div style="margin-top: 16px;">
+            <a href="architectures.html" class="btn btn-primary btn-sm">Compare All 4 Architectures &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Release Roadmap -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Project Roadmap</span>
+          <h2>From Blueprint to Public-Domain Alpha Release</h2>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-item current">
+            <span class="badge badge-amber">Current Phase</span>
+            <h4>1. Conceptual Stage</h4>
+            <p>SRD, 4-architecture evaluation, CTO briefing decks, and visual infographics published publicly for review.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge-blue">Next</span>
+            <h4>2. Prototype &amp; Real Server Testing</h4>
+            <p>Validate PowerShell 5.1+ execution, JSON safety gates, WinRM/SSH transports, and reboot recovery on live Windows Servers.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge-teal">Upcoming</span>
+            <h4>3. Alpha Source Release</h4>
+            <p>Publish working source code into <code class="inline">src/</code> on GitHub under <strong>The Unlicense</strong> — free for commercial or private use.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="badge badge-slate">Future</span>
+            <h4>4. Multi-Server &amp; MSP Evolution</h4>
+            <p>Expand toward parallel 1-to-1 console sessions (Arch 2.1) and optional outbound WebSocket/gRPC SaaS agent (Arch 3 evolved).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Direct Access</span>
+          <h2>Key Documents, Presentations &amp; Repository Links</h2>
+        </div>
+        <div class="grid-4">
+          <div class="resource-card">
+            <div>
+              <div class="resource-meta"><span class="badge badge-blue">PDF &bull; 6 Pages</span></div>
+              <h3>Software Requirements Document</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Functional specs, JSON schema, GUI blueprint, and NFRs.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="docs/Software%20Requirements%20Document%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <div class="resource-meta"><span class="badge badge-blue">PDF &bull; 11 Pages</span></div>
+              <h3>Architecture Evaluation</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Deep analysis of Arch 1, 2, 2.1 &amp; 3 with comparison matrix.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="docs/Architecture%20Evaluation%20%26%20Comparison%20-%20Windows%20Server%20Security%20Audit%20%26%20Remediation%20Agent.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Open PDF</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <div class="resource-meta"><span class="badge badge-teal">Presentation PDF</span></div>
+              <h3>CTO Executive Deck</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">High-level briefing tailored for technical leadership.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="presentations/CTO%20Executive%20Overview%20Presentation%20-%20AI-Security-Audit-Patch-Monitor-Agent1.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Deck</a>
+            </div>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <div class="resource-meta"><span class="badge badge-teal">Presentation PDF</span></div>
+              <h3>Visual Slideshow</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary);">Illustrated visual walkthrough of the product concept.</p>
+            </div>
+            <div class="resource-actions">
+              <a href="presentations/Visual%20Slideshow%20Overview%20-%20AI-Security-Audit-Patch-Monitor-Agent.pdf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Slides</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
