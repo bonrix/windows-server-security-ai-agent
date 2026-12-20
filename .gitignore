@@ -1,0 +1,34 @@
+# OS generated files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment & Secrets (never commit credentials)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.*
+
+# Build / Temp / Logs
+bin/
+obj/
+dist/
+build/
+*.log
+*.tmp
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
