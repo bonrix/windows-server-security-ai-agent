@@ -580,6 +580,42 @@ a:hover {
   padding: 24px 28px;
 }
 
+.callout-danger {
+  background: #fff1f2;
+  border: 1px solid var(--danger-border);
+  border-left: 6px solid #be123c;
+  border-radius: var(--radius);
+  padding: 24px 28px;
+}
+
+.callout-danger h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  color: #9f1239;
+}
+
+.callout-danger p {
+  margin: 0;
+  color: #881337;
+  font-size: 0.95rem;
+}
+
+.btn-disabled,
+.btn[aria-disabled="true"] {
+  background: #e2e8f0 !important;
+  color: #64748b !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.coming-soon-card {
+  background: #f8fafc;
+  border: 1px dashed var(--border-strong);
+}
+
 .callout h3, .callout-amber h3 {
   margin: 0 0 8px;
   font-size: 1.15rem;

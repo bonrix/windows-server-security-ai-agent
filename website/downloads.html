@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Downloads — Windows Server Security AI Agent</title>
+  <meta name="description" content="Download WinServerSecurityAgent.exe (v0.1.0-alpha Python FastAPI + Embedded HTML Desktop App) and read-only audit scripts. Public Domain (The Unlicense)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="status-bar">
+    <div class="container">
+      <span class="status-pill">First-Stage Alpha</span>
+      <span>Untested first Alpha release &mdash; <strong>trial / lab Windows Servers only</strong> after taking a full VM snapshot. Free under <strong>The Unlicense</strong>.</span>
+      <a href="https://github.com/bonrix/windows-server-security-ai-agent/releases/tag/v0.1.0-alpha" target="_blank" rel="noopener">GitHub Release v0.1.0-alpha &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">WS</span>
+        <span class="brand-text">Windows Server Security AI Agent<span>AI-Security-Audit-Patch-Monitor-Agent</span></span>
+      </a>
+      <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architectures.html">Architectures</a>
+        <a href="specifications.html">Specifications</a>
+        <a href="audit-scripts.html">Audit Scripts</a>
+        <a href="downloads.html" class="active">Downloads</a>
+        <a href="resources.html">Docs &amp; Gallery</a>
+        <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="badge badge-rose">First-Stage Alpha Release</span>
+          <span class="badge badge-teal">License: The Unlicense (Public Domain)</span>
+        </div>
+        <h1>Software &amp; Executable Downloads</h1>
+        <p>
+          Download the standalone Windows desktop/server executable or inspect its open source code on GitHub. Everything is released into the public domain under <strong>The Unlicense</strong> &mdash; free to copy, clone, modify, distribute, sell, or rebrand with no attribution required.
+        </p>
+      </div>
+    </section>
+
+    <!-- Prominent CAUTION Banner -->
+    <section class="section" style="padding-bottom: 16px;">
+      <div class="container">
+        <div class="callout-danger" role="alert">
+          <h3>&#9888; CAUTION: FIRST-STAGE ALPHA TESTING &mdash; DO NOT RUN ON PRODUCTION SERVERS</h3>
+          <p>
+            The source code and executable (<code class="inline">WinServerSecurityAgent.exe</code>) are in the <strong>first stage of Alpha testing</strong> and represent the <strong>first untested release</strong> of the code and executable.
+            <strong>Do NOT run this on any production Windows Server.</strong>
+          </p>
+          <p style="margin-top: 8px;">
+            It is recommended <strong>only on a trial / lab Windows Server</strong>, and <strong>only after a full VM/system SNAPSHOT has already been taken</strong> and all restore/rollback procedures and precautions have been set and verified beforehand.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Available Now: Python FastAPI + Embedded HTML Desktop App -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Available Now &bull; Architecture Option A (Python)</span>
+          <h2>Windows Server Security Audit &amp; Remediation Agent</h2>
+          <p>Python FastAPI backend + embedded HTML/CSS/JS desktop GUI compiled into a single standalone Windows executable (<code class="inline">WinServerSecurityAgent.exe</code>).</p>
+        </div>
+
+        <div class="arch-detail-grid">
+          <!-- Screenshot Preview -->
+          <div>
+            <div class="infographic-frame"
+                 data-lightbox="screenshots/desktop-app-main-window.png"
+                 data-caption="Windows Server Security Audit &amp; Remediation Agent — Desktop App Main Window (v0.1.0-alpha)">
+              <img src="screenshots/desktop-app-main-window.png"
+                   alt="Screenshot of Windows Server Security Audit &amp; Remediation Agent Desktop Application" />
+              <div class="infographic-caption">
+                <span><strong>Desktop App GUI</strong> &mdash; Python FastAPI + Embedded HTML (<code class="inline">v0.1.0-alpha</code>)</span>
+                <span class="zoom-hint">Click to enlarge &nearr;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Download & Source Details -->
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="card">
+              <div class="resource-meta">
+                <span class="badge badge-teal">Source &amp; Executable Available</span>
+                <span class="badge badge-blue">v0.1.0-alpha</span>
+                <span class="badge badge-slate">Windows x64 (.exe)</span>
+              </div>
+              <h3>Python FastAPI + Embedded HTML Desktop App</h3>
+              <p style="margin-bottom: 14px;">
+                Standalone portable Windows executable (~17.5 MB) with native desktop window, multi-LLM support (OpenAI Inference &amp; WebSocket, Anthropic Claude, Google Gemini, plus offline Simulator), PowerShell 5.1+ governance, SQLite reboot-safe persistence, DPAPI encrypted settings, plain-text <code class="inline">.txt</code> audit logs, and built-in one-click <strong>Static Read-Only Audit Scripts</strong> with live progress bar and report download.
+              </p>
+
+              <div class="resource-actions" style="margin-top: 16px;">
+                <a href="https://github.com/bonrix/windows-server-security-ai-agent/releases/download/v0.1.0-alpha/WinServerSecurityAgent.exe"
+                   class="btn btn-primary">
+                  &#11015; Download WinServerSecurityAgent.exe
+                </a>
+                <a href="https://github.com/bonrix/windows-server-security-ai-agent/tree/main/src/html-fastapi-desktop-app"
+                   target="_blank" rel="noopener" class="btn btn-dark">
+                  View Source Code on GitHub
+                </a>
+                <a href="https://github.com/bonrix/windows-server-security-ai-agent/releases/tag/v0.1.0-alpha"
+                   target="_blank" rel="noopener" class="btn btn-secondary">
+                  Release Notes
+                </a>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Safe Trial &amp; Usage Notes</h3>
+              <ul class="clean-list">
+                <li><strong>Safe Emulator Trial (Desktop):</strong> Run <code class="inline">WinServerSecurityAgent.exe --emulator</code> to explore all UI flows without executing any PowerShell commands on your host.</li>
+                <li><strong>Trial Windows Server (Live Mode):</strong> Take a full VM snapshot first, verify your rollback plan, then run as Administrator on a non-production trial Windows Server (2016/2019/2022).</li>
+                <li><strong>Portable Storage:</strong> Automatically creates <code class="inline">data/settings.json</code>, <code class="inline">data/agent_sessions.db</code>, <code class="inline">data/logs/</code>, <code class="inline">data/scripts/</code>, and <code class="inline">data/audit_reports/</code> beside the <code class="inline">.exe</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coming Soon Implementations -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Upcoming Implementations</span>
+          <h2>More Source Code &amp; Executable Editions Coming Soon</h2>
+          <p>
+            Additional architecture builds from the Software Requirements Document are planned next. Currently, only the <strong>Python FastAPI + HTML Desktop App</strong> source code and executable are released; the GitHub source links for upcoming editions remain disabled until their source code is published.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="resource-card coming-soon-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-amber">Coming Soon</span>
+                <span class="badge badge-slate">Architecture Option A (Node.js)</span>
+              </div>
+              <h3>Node.js + Embedded HTML Desktop App</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Alternative web-hosted local desktop implementation powered by a <strong>Node.js</strong> backend paired with the embedded HTML/CSS/JavaScript security console and packaged as a standalone Windows executable (<code class="inline">.exe</code>).
+              </p>
+              <p style="margin-top: 10px; font-size: 0.83rem; color: var(--ink-muted);">
+                <em>Status: Not yet released in source code &mdash; GitHub project link temporarily disabled.</em>
+              </p>
+            </div>
+            <div class="resource-actions">
+              <button type="button" class="btn btn-sm btn-disabled" disabled aria-disabled="true">Download .exe (Coming Soon)</button>
+              <button type="button" class="btn btn-sm btn-disabled" disabled aria-disabled="true">GitHub Source Link (Coming Soon)</button>
+            </div>
+          </article>
+
+          <article class="resource-card coming-soon-card">
+            <div>
+              <div class="resource-meta">
+                <span class="badge badge-amber">Coming Soon</span>
+                <span class="badge badge-slate">Architecture Option B (C# Native)</span>
+              </div>
+              <h3>C# Native Windows Desktop Application</h3>
+              <p style="color: var(--ink-secondary); font-size: 0.92rem;">
+                Native <strong>C# / WPF / .NET</strong> Windows desktop executable designed for direct in-process PowerShell integration, native Windows look-and-feel, and minimal runtime overhead on Windows Server.
+              </p>
+              <p style="margin-top: 10px; font-size: 0.83rem; color: var(--ink-muted);">
+                <em>Status: Not yet released in source code &mdash; GitHub project link temporarily disabled.</em>
+              </p>
+            </div>
+            <div class="resource-actions">
+              <button type="button" class="btn btn-sm btn-disabled" disabled aria-disabled="true">Download .exe (Coming Soon)</button>
+              <button type="button" class="btn btn-sm btn-disabled" disabled aria-disabled="true">GitHub Source Link (Coming Soon)</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Static Read-Only Scripts Callout -->
+    <section class="section">
+      <div class="container">
+        <div class="callout">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;">
+            <div style="max-width: 720px;">
+              <span class="badge badge-teal" style="margin-bottom: 8px;">100% Read-Only &bull; No AI API Key Required</span>
+              <h3>Looking for Standalone Read-Only PowerShell Audit Scripts?</h3>
+              <p>
+                Download <code class="inline">IIS-Audit-Level1-Triage.ps1</code> and <code class="inline">IIS-Audit-Level2-DeepSearch.ps1</code> to collect full Windows Server / IIS security audit logs locally with zero system changes.
+              </p>
+            </div>
+            <div>
+              <a href="audit-scripts.html" class="btn btn-primary">Open Static Audit Scripts Page &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Bonrix.biz</h4>
+          <p>
+            <a href="https://www.bonrix.biz/" target="_blank" rel="noopener"><strong>Bonrix.biz</strong></a> &mdash;
+            Innovative AI products and services powering the future of business.
+          </p>
+          <p style="margin-top: 12px;">
+            <strong>Websites:</strong><br />
+            <a href="https://www.bonrix.co.in" target="_blank" rel="noopener">https://www.bonrix.co.in</a><br />
+            <a href="https://www.bonrix.in" target="_blank" rel="noopener">https://www.bonrix.in</a><br />
+            <a href="https://www.bonrix.net" target="_blank" rel="noopener">https://www.bonrix.net</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Project Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Executive Overview</a></li>
+            <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
+            <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
+            <li><a href="audit-scripts.html">Static Audit Scripts</a></li>
+            <li><a href="downloads.html">Downloads (Alpha .exe)</a></li>
+            <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
+            <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact Us</h4>
+          <p>
+            <a href="tel:+919426045500">+91-9426045500</a><br />
+            <a href="tel:+919429045500">+91-9429045500</a><br />
+            <a href="tel:+917624045500">+91-7624045500</a><br />
+            <a href="mailto:info@bonrix.net">info@bonrix.net</a><br />
+            <a href="mailto:bonrix@gmail.com">bonrix@gmail.com</a>
+          </p>
+        </div>
+
+        <div>
+          <h4>Address</h4>
+          <p>
+            Bonrix Software Systems<br />
+            A-801, Samudra Complex<br />
+            Near Classik Gold Hotel<br />
+            Off C.G.Road, Ahmedabad<br />
+            Gujarat - 380009<br />
+            India
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bonrix Software Systems. All rights reserved.</span>
+        <span>Project released under <a href="https://github.com/bonrix/windows-server-security-ai-agent/blob/main/LICENSE" target="_blank" rel="noopener">The Unlicense</a> (Public Domain).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

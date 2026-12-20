@@ -31,6 +31,7 @@
         <a href="architectures.html">Architectures</a>
         <a href="specifications.html">Specifications</a>
         <a href="audit-scripts.html" class="active">Audit Scripts</a>
+        <a href="downloads.html">Downloads</a>
         <a href="resources.html">Docs &amp; Gallery</a>
         <a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener" class="nav-cta">GitHub Repo</a>
       </nav>
@@ -232,6 +233,35 @@
         </div>
       </div>
     </section>
+
+    <!-- Desktop App Executable Download Section (With First-Stage Alpha Caution) -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="callout-danger" role="alert" style="margin-bottom: 24px;">
+          <h3>&#9888; CAUTION: FIRST-STAGE ALPHA TESTING &mdash; DO NOT RUN ON PRODUCTION SERVERS</h3>
+          <p>
+            The desktop application source code and executable (<code class="inline">WinServerSecurityAgent.exe</code>) are in the <strong>first stage of Alpha testing</strong> and represent the <strong>first untested release</strong> of the code and executable.
+            <strong>Do NOT run this on any production Windows Server.</strong> Recommended <strong>only on a trial / lab Windows Server</strong>, and <strong>only after a full VM/system SNAPSHOT has already been taken</strong> and all restore/rollback precautions are in place.
+          </p>
+        </div>
+
+        <div class="callout">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;">
+            <div style="max-width: 720px;">
+              <span class="badge badge-blue" style="margin-bottom: 8px;">GUI Desktop Executable &bull; v0.1.0-alpha</span>
+              <h3>Prefer a One-Click Desktop GUI With Built-In Audit Scripts?</h3>
+              <p>
+                <strong>Windows Server Security Audit &amp; Remediation Agent</strong> (Python FastAPI + Embedded HTML Desktop App) includes both read-only scripts inside a graphical progress-bar runner plus full AI agent workflows. More editions (Node.js + HTML Desktop App and C# Native Desktop App) are coming soon.
+              </p>
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="https://github.com/bonrix/windows-server-security-ai-agent/releases/download/v0.1.0-alpha/WinServerSecurityAgent.exe" class="btn btn-primary">&#11015; Download .exe (Alpha)</a>
+              <a href="downloads.html" class="btn btn-secondary">Open Downloads Page &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -258,6 +288,7 @@
             <li><a href="architectures.html">Architectures &amp; Comparison</a></li>
             <li><a href="specifications.html">Technical Specifications (SRD)</a></li>
             <li><a href="audit-scripts.html">Static Audit Scripts</a></li>
+            <li><a href="downloads.html">Downloads (Alpha .exe)</a></li>
             <li><a href="resources.html">Docs, Presentations &amp; Gallery</a></li>
             <li><a href="https://github.com/bonrix/windows-server-security-ai-agent" target="_blank" rel="noopener">GitHub Repository</a></li>
           </ul>

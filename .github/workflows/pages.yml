@@ -35,6 +35,7 @@ jobs:
           cp -r docs _site/docs
           cp -r presentations _site/presentations
           cp -r infographics _site/infographics
+          cp -r src/html-fastapi-desktop-app/screenshots _site/screenshots
           touch _site/.nojekyll
 
       - name: Upload Pages artifact
