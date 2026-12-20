@@ -30,5 +30,12 @@ build/
 node_modules/
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 venv/
+
+# Runtime app data (local settings, API keys, SQLite DB, logs, reports)
+src/html-fastapi-desktop-app/data/
+*.db
+*.db-wal
+*.db-shm
