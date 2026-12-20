@@ -1,5 +1,9 @@
 # Windows Server Security AI Agent
 
+> [!CAUTION]
+> **FIRST-STAGE ALPHA TESTING — DO NOT RUN ON PRODUCTION SERVERS**  
+> The source code and executable in this repository are in the **first stage of Alpha testing** and represent the **first untested release** of the code and executable. **Do NOT run this on any production Windows Server.** It is recommended **only on a trial / lab Windows Server**, and **only after a full VM/system SNAPSHOT has already been taken** and all restore/rollback procedures and precautions have been set and verified beforehand.
+
 **AI Security Audit, Patch & Monitor Agent** — Architecture blueprints, software requirements, executive presentations, and visual infographics for designing and building an automated Windows Server security audit, patching, and remediation agent.
 
 > **Live Project Website:** [https://bonrix.github.io/windows-server-security-ai-agent/](https://bonrix.github.io/windows-server-security-ai-agent/)  

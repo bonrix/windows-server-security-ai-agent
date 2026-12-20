@@ -1,5 +1,9 @@
 # Source Code (`src/`)
 
+> [!CAUTION]
+> **FIRST-STAGE ALPHA TESTING — DO NOT RUN ON PRODUCTION SERVERS**  
+> The source code and executable here are in the **first stage of Alpha testing** and represent the **first untested release** of the code and executable. **Do NOT run this on any production Windows Server.** It is recommended **only on a trial / lab Windows Server**, and **only after a full VM/system SNAPSHOT has already been taken** and all restore/rollback procedures and precautions have been set and verified beforehand.
+
 This folder contains the implementation source code for the **Windows Server Security Audit, Patch & Monitor AI Agent**.
 
 ## Available Implementations

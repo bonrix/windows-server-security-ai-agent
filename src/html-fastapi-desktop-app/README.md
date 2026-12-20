@@ -1,5 +1,9 @@
 # Windows Server Security Audit & Remediation Agent (FastAPI + Embedded HTML Desktop App)
 
+> [!CAUTION]
+> **FIRST-STAGE ALPHA TESTING — DO NOT RUN ON PRODUCTION SERVERS**  
+> This source code and executable (`WinServerSecurityAgent.exe`) are in the **first stage of Alpha testing** and represent the **first untested release** of the code and executable. **Do NOT run this on any production Windows Server.** It is recommended **only on a trial / lab Windows Server**, and **only after a full VM/system SNAPSHOT has already been taken** and all restore/rollback procedures and precautions have been set and verified beforehand.
+
 Standalone Windows desktop/server application implementing **Architecture Option A** from the Software Requirements Document (SRD): a **Python FastAPI** backend with an **embedded HTML/CSS/JavaScript frontend**, wrapped in a native Windows desktop window (`pywebview` with automatic Edge/Chrome `--app` fallback) and compiled into a single portable `.exe` (`WinServerSecurityAgent.exe`).
 
 > **License:** Released into the public domain under [The Unlicense](../../LICENSE) — free to copy, clone, modify, distribute, sell, or rebrand with no attribution required.
